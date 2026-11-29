@@ -55,7 +55,7 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
 <p>Área: Tecnologías Digitales · Nivel: Secundaria, 4.º grado</p>
 </header>
 <nav>
-<a href="#intro">Introducción</a><a href="#tarea">Tarea</a><a href="#proceso">Proceso</a><a href="#contenido">Contenido</a><a href="#videos">Videos</a><a href="#simulador">Simulador</a><a href="#juego">Juego</a><a href="#software">Software</a><a href="#evaluacion">Evaluación</a><a href="#conclusion">Conclusión</a>
+<a href="#intro">Introducción</a><a href="#tarea">Tarea</a><a href="#proceso">Proceso</a><a href="#contenido">Contenido</a><a href="#videos">Podcast y videos</a><a href="#simulador">Simulador</a><a href="#juego">Juego</a><a href="#software">Software</a><a href="#evaluacion">Evaluación</a><a href="#conclusion">Conclusión</a>
 </nav>
 <main>
 
@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
 <h2>3. Proceso</h2>
 <ol>
 <li>Explora el <a href="#contenido">mapa interactivo</a> y lee la función de cada pieza.</li>
-<li>Mira los <a href="#videos">videos</a> y anota tres ideas clave.</li>
+<li>Escucha el <a href="#videos">podcast</a>, mira los videos y anota tres ideas clave.</li>
 <li>Arma configuraciones en el <a href="#simulador">simulador</a> y compara resultados.</li>
 <li>Practica con las <a href="#software">herramientas</a> y redacta tu propuesta.</li>
 <li>Resuelve la <a href="#evaluacion">evaluación</a>.</li>
@@ -92,7 +92,14 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
 </section>
 
 <section id="videos">
-<h2>5. Videos educativos</h2>
+<h2>5. Podcast y videos educativos</h2>
+<h3 style="margin:0 0 6px">🎧 Podcast: Componentes del computador</h3>
+<p>Escucha el podcast completo (3 a 5 minutos) y anota las ideas principales antes de continuar.</p>
+<div style="aspect-ratio:16/9;max-width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--bd);margin-bottom:6px">
+<iframe src="https://www.youtube.com/embed/CR_TJLLxD_c" title="Podcast: Componentes del computador" style="width:100%;height:100%;border:0" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p style="margin-top:0"><small><a href="https://youtu.be/CR_TJLLxD_c" target="_blank" rel="noopener">Abrir el podcast en YouTube</a></small></p>
+<h3 style="margin:18px 0 6px">▶ Videos complementarios</h3>
 <p>Estos enlaces abren resultados de búsqueda en YouTube; selecciona los videos más adecuados.</p>
 <a class="res" href="https://www.youtube.com/results?search_query=partes+del+computador+hardware+y+software" target="_blank" rel="noopener">▶ Partes del computador: hardware y software<small>YouTube · introducción</small></a>
 <a class="res" href="https://www.youtube.com/results?search_query=c%C3%B3mo+funciona+un+procesador+para+principiantes" target="_blank" rel="noopener">▶ ¿Cómo funciona un procesador?<small>YouTube · CPU</small></a>
@@ -176,7 +183,7 @@ var h="";P.forEach(function(p,i){h+='<button class="box" data-i="'+i+'"><svg vie
 var g=document.getElementById("parts"),d=document.getElementById("det");g.innerHTML=h;
 g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
 [].forEach.call(g.children,function(x){x.classList.remove("on")});b.classList.add("on");
-var p=P[+b.dataset.i];d.innerHTML="<b>"+p[0]+":</b> "+p[3]})})();
+var p=P[+b.dataset.i];d.innerHTML="<b>"+p[0]+":</b> "+p[2]})})();
 
 // Simulador
 (function(){
