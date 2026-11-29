@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WebQuest: Componentes del computador</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#17202b;--mu:#586577;--ac:#0e7c86;--ac2:#e0f3f4;--bd:#d8dfea;--ok:#1a8f4c;--bad:#c93a3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141c;--card:#171f2b;--tx:#e6ebf3;--mu:#9aa7b8;--ac:#4fd0d9;--ac2:#14313a;--bd:#28344a;--ok:#4cc789;--bad:#ff7a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141c;--card:#171f2b;--tx:#e6ebf3;--mu:#9aa7b8;--ac:#4fd0d9;--ac2:#14313a;--bd:#28344a;--ok:#4cc789;--bad:#ff7a7a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0e7c86,#2f5fd0);color:#fff;padding:36px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(1.5rem,5vw,2.3rem)}header p{margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 12px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ac);padding:6px 12px;border-radius:20px;font-size:.92rem}
+nav a:hover{background:var(--ac2)}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin:18px 0}
+h2{margin-top:0;color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.box{border:2px solid var(--bd);border-radius:12px;padding:10px;text-align:center;background:var(--bg);cursor:pointer;font:inherit;color:var(--tx)}
+.box:hover,.box.on{border-color:var(--ac)}
+.box svg{width:100%;height:auto;max-width:90px}
+.chip{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:2px 10px;font-size:.85rem;margin:2px}
+a.res{display:block;border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin:8px 0;text-decoration:none;color:var(--tx)}
+a.res:hover{border-color:var(--ac)}a.res small{display:block;color:var(--mu)}
+#det{border-left:4px solid var(--ac);background:var(--ac2);border-radius:8px;padding:10px 14px;margin-top:12px;min-height:60px}
+select{width:100%;padding:10px;font-size:1rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:4px 0 12px}
+.bar{height:12px;border-radius:6px;background:var(--bd);overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+.q{margin:16px 0;padding-bottom:10px;border-bottom:1px dashed var(--bd)}
+.q label{display:block;padding:4px 0;cursor:pointer}
+button.go{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer}
+:root:not([data-theme="light"]) button.go{color:#08161a}
+.fb{font-size:.9rem;margin-top:4px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}th{background:var(--ac2)}
+.slot{border:2px dashed var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;min-height:44px;transition:border-color .2s}
+.slot.done{border-style:solid;border-color:var(--ok)}
+.slot.bad{border-color:var(--bad)}
+.slot .fill{display:block;color:var(--ok)}
+#pool{margin:12px 0;padding:10px;border-radius:10px;background:var(--bg);min-height:48px}
+.pc{display:inline-block;margin:4px;padding:8px 14px;border:2px solid var(--ac);border-radius:20px;background:var(--ac2);color:var(--ac);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-weight:600}
+.pc.gone{display:none}
+.pc.sel{background:var(--ac);color:#fff}
+.ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:99;margin:0;opacity:.92}
+footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>💻 WebQuest: Componentes del computador</h1>
+<p>Área: Tecnologías Digitales · Nivel: Secundaria, 4.º grado</p>
+</header>
+<nav>
+<a href="#intro">Introducción</a><a href="#tarea">Tarea</a><a href="#proceso">Proceso</a><a href="#contenido">Contenido</a><a href="#videos">Videos</a><a href="#simulador">Simulador</a><a href="#juego">Juego</a><a href="#software">Software</a><a href="#evaluacion">Evaluación</a><a href="#conclusion">Conclusión</a>
+</nav>
+<main>
+
+<section id="intro">
+<h2>1. Introducción</h2>
+<p>Un centro comunitario recibió una donación de dinero para comprar computadoras, pero nadie sabe qué piezas necesita cada equipo. Tu equipo será el <b>departamento técnico</b>: debe conocer cada componente y recomendar una configuración adecuada.</p>
+<p><span class="chip">Competencia: tecnológica</span><span class="chip">Tiempo: 3 sesiones</span><span class="chip">Equipos de 4</span></p>
+</section>
+
+<section id="tarea">
+<h2>2. Tarea</h2>
+<p>Cada equipo entregará una <b>ficha técnica y propuesta de compra</b> (presentación o documento) que incluya:</p>
+<ul><li>Función de cada componente principal del computador.</li><li>Diferencia entre hardware y software, y entre dispositivos de entrada, salida y almacenamiento.</li><li>Una configuración recomendada para un uso concreto (oficina escolar, edición o juegos), con justificación.</li></ul>
+</section>
+
+<section id="proceso">
+<h2>3. Proceso</h2>
+<ol>
+<li>Explora el <a href="#contenido">mapa interactivo</a> y lee la función de cada pieza.</li>
+<li>Mira los <a href="#videos">videos</a> y anota tres ideas clave.</li>
+<li>Arma configuraciones en el <a href="#simulador">simulador</a> y compara resultados.</li>
+<li>Practica con las <a href="#software">herramientas</a> y redacta tu propuesta.</li>
+<li>Resuelve la <a href="#evaluacion">evaluación</a>.</li>
+</ol>
+</section>
+
+<section id="contenido">
+<h2>4. Contenido</h2>
+<p>Un computador es una máquina que recibe datos (entrada), los procesa, los almacena y entrega resultados (salida). El <b>hardware</b> es la parte física y el <b>software</b> son los programas que le dan instrucciones. Toca cada pieza para conocerla:</p>
+<div class="grid" id="parts"></div>
+<div id="det">Selecciona un componente.</div>
+<p style="margin-top:14px"><b>Clasificación de periféricos:</b></p>
+<ul><li><b>Entrada:</b> teclado, ratón, micrófono, escáner.</li><li><b>Salida:</b> monitor, impresora, altavoces.</li><li><b>Entrada y salida:</b> pantalla táctil, unidad USB, módem.</li></ul>
+</section>
+
+<section id="videos">
+<h2>5. Videos educativos</h2>
+<p>Estos enlaces abren resultados de búsqueda en YouTube; selecciona los videos más adecuados.</p>
+<a class="res" href="https://www.youtube.com/results?search_query=partes+del+computador+hardware+y+software" target="_blank" rel="noopener">▶ Partes del computador: hardware y software<small>YouTube · introducción</small></a>
+<a class="res" href="https://www.youtube.com/results?search_query=c%C3%B3mo+funciona+un+procesador+para+principiantes" target="_blank" rel="noopener">▶ ¿Cómo funciona un procesador?<small>YouTube · CPU</small></a>
+<a class="res" href="https://www.youtube.com/results?search_query=diferencia+RAM+y+almacenamiento+SSD+HDD" target="_blank" rel="noopener">▶ RAM vs. almacenamiento (HDD y SSD)<small>YouTube · memoria</small></a>
+<p><b>Guía de observación:</b> ¿Qué componente se explica? ¿Qué pasaría si faltara? ¿Con qué otras piezas se comunica?</p>
+</section>
+
+<section id="simulador">
+<h2>6. Simulador: arma tu computador</h2>
+<p>Elige las piezas y mira el rendimiento estimado. Los valores son didácticos, no corresponden a productos reales.</p>
+<label for="s1">Procesador (CPU)</label>
+<select id="s1"><option value="2">Básico, 2 núcleos</option><option value="5" selected>Intermedio, 4 núcleos</option><option value="9">Avanzado, 8 núcleos</option></select>
+<label for="s2">Memoria RAM</label>
+<select id="s2"><option value="1">4 GB</option><option value="3" selected>8 GB</option><option value="6">16 GB</option><option value="9">32 GB</option></select>
+<label for="s3">Almacenamiento</label>
+<select id="s3"><option value="1">HDD 500 GB</option><option value="5" selected>SSD 256 GB</option><option value="8">SSD 1 TB</option></select>
+<label for="s4">Tarjeta gráfica</label>
+<select id="s4"><option value="1">Integrada</option><option value="6">Dedicada media</option><option value="9">Dedicada potente</option></select>
+<p>Rendimiento general</p><div class="bar"><i id="b1"></i></div>
+<p>Velocidad de arranque y carga</p><div class="bar"><i id="b2"></i></div>
+<p>Capacidad para gráficos y edición</p><div class="bar"><i id="b3"></i></div>
+<p id="rec" style="font-weight:700"></p>
+<p><b>Actividad:</b> diseña una configuración para cada uso (oficina escolar, edición de video, videojuegos) y justifica tus elecciones. Anota cuál componente limita más el rendimiento (el «cuello de botella»).</p>
+</section>
+
+<section id="juego">
+<h2>7. Juego: arrastra las piezas</h2>
+<p>Arrastra cada pieza hasta la función que le corresponde. En el celular también puedes tocar la pieza y luego tocar la función.</p>
+<div id="slots"></div>
+<div id="pool"></div>
+<p id="gmsg" style="font-weight:700"></p>
+<button class="go" id="greset">Reiniciar juego</button>
+</section>
+
+<section id="software">
+<h2>8. Software y herramientas educativas</h2>
+<a class="res" href="https://www.cpuid.com/softwares/cpu-z.html" target="_blank" rel="noopener">🔍 CPU-Z<small>Muestra las especificaciones reales del procesador, la memoria y la placa del computador</small></a>
+<a class="res" href="https://www.techsmith.com/" target="_blank" rel="noopener">🎞 Herramientas de captura y video<small>Para grabar tu explicación en video (puedes usar cualquier grabador de pantalla)</small></a>
+<a class="res" href="https://www.canva.com/" target="_blank" rel="noopener">🎨 Canva<small>Para diseñar la ficha técnica y la presentación</small></a>
+<a class="res" href="https://kahoot.com/" target="_blank" rel="noopener">🎮 Kahoot!<small>Para repasar los componentes con un concurso en clase</small></a>
+</section>
+
+<section id="evaluacion">
+<h2>9. Evaluación</h2>
+<h3>A. Cuestionario autoevaluable</h3>
+<div id="quiz"></div>
+<button class="go" id="chk">Calificar</button>
+<p id="score" style="font-weight:700"></p>
+
+<h3>B. Actividad de aplicación</h3>
+<p>Revisa un computador real de tu escuela (con permiso del docente), identifica sus componentes externos y completa una tabla con nombre, función y tipo (entrada, salida o almacenamiento).</p>
+
+<h3>C. Rúbrica de la propuesta</h3>
+<div class="tw"><table>
+<tr><th>Criterio</th><th>Excelente (4)</th><th>Bueno (3)</th><th>En proceso (2)</th></tr>
+<tr><td>Conocimiento de componentes</td><td>Describe todas las funciones con precisión.</td><td>Describe con pocos errores.</td><td>Descripción incompleta.</td></tr>
+<tr><td>Justificación de la configuración</td><td>Relaciona piezas y uso con argumentos sólidos.</td><td>Justifica parcialmente.</td><td>Sin justificación clara.</td></tr>
+<tr><td>Presentación</td><td>Clara, ordenada y creativa.</td><td>Ordenada.</td><td>Poco legible.</td></tr>
+<tr><td>Trabajo en equipo</td><td>Todos participan con roles definidos.</td><td>Casi todos participan.</td><td>Participación desigual.</td></tr>
+</table></div>
+</section>
+
+<section id="conclusion">
+<h2>10. Conclusión</h2>
+<p>Ahora entiendes cómo cada pieza cumple una función y cómo trabajan juntas. Reflexiona: ¿qué componente mejorarías primero en un computador antiguo y por qué?</p>
+</section>
+</main>
+<footer>Espacio educativo · Tecnologías Digitales · 4.º grado de Secundaria</footer>
+
+<script>
+// Mapa interactivo
+(function(){
+var P=[
+["Procesador (CPU)",'<rect x="25" y="25" width="50" height="50" rx="4" fill="#0e7c86"/><rect x="38" y="38" width="24" height="24" fill="#fff" opacity=".8"/><g stroke="#0e7c86" stroke-width="3"><path d="M35 15V25M50 15V25M65 15V25M35 75V85M50 75V85M65 75V85M15 35H25M15 50H25M15 65H25M75 35H85M75 50H85M75 65H85"/></g>',"Es el «cerebro»: ejecuta las instrucciones de los programas y realiza los cálculos. Se mide en núcleos y velocidad (GHz)."],
+["Memoria RAM",'<rect x="10" y="35" width="80" height="30" rx="3" fill="#2f5fd0"/><g fill="#fff"><rect x="18" y="42" width="12" height="16"/><rect x="36" y="42" width="12" height="16"/><rect x="54" y="42" width="12" height="16"/><rect x="72" y="42" width="12" height="16"/></g>',"Memoria temporal y muy rápida donde se guardan los programas y datos en uso. Al apagar el equipo se borra."],
+["Disco / SSD",'<rect x="15" y="25" width="70" height="50" rx="6" fill="#586577"/><circle cx="50" cy="50" r="16" fill="#cfd8e3"/><circle cx="50" cy="50" r="4" fill="#586577"/>',"Almacena archivos y programas de forma permanente. El SSD es más rápido que el disco duro (HDD) y no tiene partes móviles."],
+["Placa base",'<rect x="12" y="12" width="76" height="76" rx="4" fill="#1a8f4c"/><rect x="25" y="25" width="22" height="22" fill="#d9f3e4"/><rect x="58" y="22" width="22" height="8" fill="#d9f3e4"/><rect x="58" y="36" width="22" height="8" fill="#d9f3e4"/><rect x="25" y="62" width="50" height="8" fill="#d9f3e4"/>',"Circuito principal que conecta todos los componentes y permite que se comuniquen entre sí."],
+["Fuente de poder",'<rect x="15" y="25" width="70" height="50" rx="5" fill="#c77a00"/><circle cx="38" cy="50" r="14" fill="#fff" opacity=".85"/><path d="M60 38L52 52H58L54 64L68 48H60Z" fill="#fff"/>',"Convierte la corriente de la pared en la electricidad que necesitan los componentes."],
+["Tarjeta gráfica",'<rect x="8" y="30" width="84" height="38" rx="5" fill="#7a3fd0"/><circle cx="32" cy="49" r="13" fill="#e6dcfb"/><circle cx="64" cy="49" r="13" fill="#e6dcfb"/>',"Procesa las imágenes, video y juegos que se muestran en el monitor. Puede estar integrada o ser dedicada."]];
+var h="";P.forEach(function(p,i){h+='<button class="box" data-i="'+i+'"><svg viewBox="0 0 100 100" role="img" aria-label="'+p[0]+'">'+p[1]+'</svg><br><b>'+p[0]+'</b></button>'});
+var g=document.getElementById("parts"),d=document.getElementById("det");g.innerHTML=h;
+g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+[].forEach.call(g.children,function(x){x.classList.remove("on")});b.classList.add("on");
+var p=P[+b.dataset.i];d.innerHTML="<b>"+p[0]+":</b> "+p[3]})})();
+
+// Simulador
+(function(){
+var s=["s1","s2","s3","s4"].map(function(i){return document.getElementById(i)});
+function v(i){return +s[i].value}
+function run(){
+var cpu=v(0),ram=v(1),sto=v(2),gpu=v(3);
+var gen=Math.round((cpu*0.45+ram*0.3+sto*0.15+gpu*0.1)*10);
+var boot=Math.round((sto*0.6+cpu*0.2+ram*0.2)*10);
+var gr=Math.round((gpu*0.6+cpu*0.2+ram*0.2)*10);
+[gen,boot,gr].forEach(function(x,i){document.getElementById("b"+(i+1)).style.width=Math.min(x,100)+"%"});
+var arr=[["procesador",cpu],["memoria RAM",ram],["almacenamiento",sto]];
+arr.sort(function(a,b){return a[1]-b[1]});
+var msg="Cuello de botella principal: "+arr[0][0]+". ";
+if(gr>=70&&gen>=65)msg+="Buena para edición y juegos.";
+else if(gen>=45)msg+="Adecuada para oficina, estudio y navegación.";
+else msg+="Sirve para tareas básicas.";
+document.getElementById("rec").textContent=msg}
+s.forEach(function(x){x.addEventListener("change",run)});run()})();
+
+// Cuestionario
+(function(){
+var Q=[
+["¿Qué componente se considera el «cerebro» del computador?",["Procesador (CPU)","Fuente de poder","Monitor"],0,"La CPU ejecuta instrucciones y realiza cálculos."],
+["¿Qué pasa con los datos de la memoria RAM al apagar el equipo?",["Se guardan para siempre","Se borran","Pasan al monitor"],1,"La RAM es memoria volátil: solo guarda datos mientras hay energía."],
+["¿Cuál de estos es un dispositivo de salida?",["Teclado","Escáner","Impresora"],2,"La impresora entrega información del computador al usuario."],
+["¿Qué componente conecta a todos los demás?",["Placa base","Altavoz","Ratón"],0,"La placa base comunica CPU, memoria, almacenamiento y periféricos."],
+["La parte física del computador se llama…",["Software","Hardware","Sistema operativo"],1,"Hardware son los componentes físicos; software son los programas."]];
+var h="";
+Q.forEach(function(q,i){h+='<div class="q"><b>'+(i+1)+'. '+q[0]+'</b>';
+q[1].forEach(function(o,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"> '+o+'</label>'});
+h+='<div class="fb" id="f'+i+'"></div></div>'});
+document.getElementById("quiz").innerHTML=h;
+document.getElementById("chk").onclick=function(){
+var n=0;
+Q.forEach(function(q,i){
+var r=document.querySelector('input[name="q'+i+'"]:checked'),f=document.getElementById("f"+i);
+if(r&&+r.value==q[2]){n++;f.className="fb ok";f.textContent="✔ Correcto. "+q[3]}
+else{f.className="fb bad";f.textContent=(r?"✘ Incorrecto. ":"Sin responder. ")+q[3]}});
+document.getElementById("score").textContent="Puntaje: "+n+" de "+Q.length+(n==Q.length?" ¡Excelente!":n>=3?" Muy bien, repasa los errores.":" Repasa el contenido y vuelve a intentarlo.")}})();
+// Juego de arrastrar piezas
+(function(){
+var D=[["cpu","🧠 Procesador (CPU)","Ejecuta las instrucciones y realiza los cálculos."],["ram","⚡ Memoria RAM","Guarda temporalmente los datos de los programas en uso."],["ssd","💾 SSD / disco","Almacena archivos y programas de forma permanente."],["mb","🧩 Placa base","Conecta todos los componentes para que se comuniquen."],["psu","🔋 Fuente de poder","Convierte la corriente de la pared en la que usan las piezas."],["gpu","🎮 Tarjeta gráfica","Procesa imágenes y video para mostrarlos en el monitor."]];
+var sl=document.getElementById("slots"),pool=document.getElementById("pool"),msg=document.getElementById("gmsg"),n=0,sel=null;
+function init(){
+n=0;sel=null;msg.textContent="";
+sl.innerHTML=D.map(function(d){return'<div class="slot" data-k="'+d[0]+'">'+d[2]+'<b class="fill"></b></div>'}).join("");
+var o=D.slice().sort(function(){return Math.random()-.5});
+pool.innerHTML=o.map(function(d){return'<span class="pc" data-k="'+d[0]+'">'+d[1]+'</span>'}).join("")}
+function place(p,s){
+if(!p||!s||s.classList.contains("done"))return;
+if(p.dataset.k===s.dataset.k){
+s.classList.add("done");s.querySelector(".fill").textContent="✔ "+p.textContent;p.classList.add("gone");n++;sel=null;
+msg.textContent=n==D.length?"¡Excelente! Armaste todas las piezas correctamente.":"¡Correcto! Llevas "+n+" de "+D.length+"."}
+else{s.classList.add("bad");msg.textContent="Esa pieza no corresponde a esa función. Intenta de nuevo.";setTimeout(function(){s.classList.remove("bad")},600)}}
+pool.addEventListener("pointerdown",function(e){
+var p=e.target.closest(".pc");if(!p)return;e.preventDefault();
+var sx=e.clientX,sy=e.clientY,moved=false,gh=null;
+function mv(ev){
+if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;gh=p.cloneNode(true);gh.classList.add("ghost");document.body.appendChild(gh);p.style.opacity=.3}
+if(gh){gh.style.left=ev.clientX+"px";gh.style.top=ev.clientY+"px"}}
+function up(ev){
+document.removeEventListener("pointermove",mv);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+if(gh){gh.remove();p.style.opacity=1;var el=document.elementFromPoint(ev.clientX,ev.clientY);place(p,el&&el.closest(".slot"))}
+else{if(sel)sel.classList.remove("sel");if(sel===p){sel=null}else{sel=p;p.classList.add("sel")}}}
+document.addEventListener("pointermove",mv);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up)});
+sl.addEventListener("click",function(e){var s=e.target.closest(".slot");if(s&&sel){var p=sel;p.classList.remove("sel");sel=null;place(p,s)}});
+document.getElementById("greset").onclick=init;
+init()})();
+</script>
+</body>
+</html>
