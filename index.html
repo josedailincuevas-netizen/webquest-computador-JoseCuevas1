@@ -47,6 +47,21 @@ th,td{border:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}
 .pc.sel{background:var(--ac);color:#fff}
 .ghost{position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:99;margin:0;opacity:.92}
 footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
+
+.lg{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--c,#586577);color:#fff;font-weight:700;font-size:1.3rem}
+.lg svg{width:36px;height:36px;fill:#fff}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:5px}
+.rt td:first-child{width:84px}.rt td small{color:var(--mu)}
+.rt .nw{font-weight:700}
+.nuevo{display:inline-block;background:var(--ac2);color:var(--ac);border-radius:6px;padding:0 8px;font-size:.8rem;margin-left:4px}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.ficha div{border:1px solid var(--bd);border-radius:10px;padding:10px 14px;background:var(--bg)}
+.ficha h4{margin:0 0 4px;color:var(--ac)}.ficha ul{margin:0;padding-left:18px}
+.frame{border:2px solid var(--bd);border-radius:12px;overflow:hidden;background:#fff}
+.frame iframe{display:block;width:100%;height:720px;border:0}
+.aviso{padding:14px;background:var(--ac2);color:var(--tx);border-bottom:1px solid var(--bd)}
+a.btn{display:inline-block;margin-top:12px;background:var(--ac);color:#fff;border-radius:8px;padding:10px 18px;text-decoration:none}
+:root:not([data-theme="light"]) a.btn{color:#08161a}
 </style>
 </head>
 <body>
@@ -160,6 +175,43 @@ footer{text-align:center;color:var(--mu);font-size:.85rem;padding:20px}
 <tr><td>Presentación</td><td>Clara, ordenada y creativa.</td><td>Ordenada.</td><td>Poco legible.</td></tr>
 <tr><td>Trabajo en equipo</td><td>Todos participan con roles definidos.</td><td>Casi todos participan.</td><td>Participación desigual.</td></tr>
 </table></div>
+
+<h3>D. Recursos en línea para evaluar</h3>
+<p>Estos recursos permiten crear preguntas, aplicarlas a los estudiantes y revisar resultados. Los dos últimos (Wayground y Mentimeter) son aportes investigados.</p>
+<div class="tw"><table class="rt">
+<tr><th>Logo</th><th>Recurso</th><th>Concepto</th></tr>
+<tr><td><div class="lg" style="--c:#46178f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.557 18.87l2.747-17.513L16.174 0zM.696 2.348v19.078l4.035.14-.035-6.679 2.487-2.4 2.626 9.078h3.565L10.087 9.722l4.957-5.444-3.496-1.339L4.73 9.443V1.322zm18.295 17.86l-.99 2.331L20.12 24l2.088-1.235-.887-2.556Z"/></svg><img src="logos/kahoot.png" alt="Logo de Kahoot!" onerror="this.remove()"></div></td>
+<td><span class="nw">Kahoot!</span><br><small><a href="https://kahoot.com" target="_blank" rel="noopener">kahoot.com</a></small></td>
+<td>Plataforma de aprendizaje basada en juegos. El docente lanza un cuestionario en vivo; los estudiantes responden desde su dispositivo con un PIN y suman puntos por acertar y por la rapidez.</td></tr>
+<tr><td><div class="lg" style="--c:#7248b9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.727 6h6l-6-6v6zm0 .727H14V0H4.91c-.905 0-1.637.732-1.637 1.636v20.728c0 .904.732 1.636 1.636 1.636h14.182c.904 0 1.636-.732 1.636-1.636V6.727h-6zM7.91 17.318a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm0-3.273a.819.819 0 1 1 .001-1.637.819.819 0 0 1 0 1.637zm0-3.272a.819.819 0 1 1 .001-1.638.819.819 0 0 1 0 1.638zm9 6.409h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818v-1.364h6.818v1.364zm0-3.273h-6.818V9.273h6.818v1.363z"/></svg><img src="logos/google-forms.png" alt="Logo de Google Forms" onerror="this.remove()"></div></td>
+<td><span class="nw">Google Forms</span><br><small><a href="https://forms.google.com" target="_blank" rel="noopener">forms.google.com</a></small></td>
+<td>Herramienta gratuita de Google para crear formularios y cuestionarios. Califica automáticamente, da retroalimentación por pregunta y guarda las respuestas en una hoja de cálculo.</td></tr>
+<tr><td><div class="lg" style="--c:#1b7fc4">S<img src="logos/socrative.png" alt="Logo de Socrative" onerror="this.remove()"></div></td>
+<td><span class="nw">Socrative</span><br><small><a href="http://socrative.com" target="_blank" rel="noopener">socrative.com</a></small></td>
+<td>Aplicación de respuesta en el aula. Permite lanzar preguntas rápidas, cuestionarios y juegos, y ver en tiempo real cuánto comprendió el grupo.</td></tr>
+<tr><td><div class="lg" style="--c:#e0a100">QS<img src="logos/quizstar.png" alt="Logo de QuizStar" onerror="this.remove()"></div></td>
+<td><span class="nw">QuizStar</span><br><small><a href="http://quizstar.4teachers.org" target="_blank" rel="noopener">quizstar.4teachers.org</a></small></td>
+<td>Creador de cuestionarios en línea de 4Teachers. Organiza clases, permite adjuntar archivos multimedia a las preguntas, califica automáticamente y reúne los resultados.</td></tr>
+<tr><td><div class="lg" style="--c:#2f9e6e">QW<img src="logos/quizworks.png" alt="Logo de QuizWorks" onerror="this.remove()"></div></td>
+<td><span class="nw">QuizWorks</span><br><small><a href="http://www.onlinequizcreator.com" target="_blank" rel="noopener">onlinequizcreator.com</a></small></td>
+<td>Servicio en línea para crear cuestionarios, compartirlos con los estudiantes y consultar los resultados desde cualquier dispositivo con internet.</td></tr>
+<tr><td><div class="lg" style="--c:#6a1b9a">W<img src="logos/wayground.png" alt="Logo de Wayground" onerror="this.remove()"></div></td>
+<td><span class="nw">Wayground</span> <span class="nuevo">antes Quizizz</span><br><small><a href="https://wayground.com" target="_blank" rel="noopener">wayground.com</a></small></td>
+<td>Plataforma con inteligencia artificial para crear cuestionarios, lecciones y videos interactivos. Cada estudiante avanza a su ritmo y el docente recibe reportes del progreso. Quizizz cambió su nombre a Wayground en 2025.</td></tr>
+<tr><td><div class="lg" style="--c:#2b6cb0">M<img src="logos/mentimeter.png" alt="Logo de Mentimeter" onerror="this.remove()"></div></td>
+<td><span class="nw">Mentimeter</span><br><small><a href="https://www.mentimeter.com" target="_blank" rel="noopener">mentimeter.com</a></small></td>
+<td>Herramienta para hacer presentaciones interactivas con encuestas, nubes de palabras y cuestionarios en vivo; el grupo participa desde el celular y ve los resultados al instante.</td></tr>
+</table></div>
+
+<h3>E. Actividad en Wayground: componentes del computador</h3>
+<p>Esta actividad está creada con <b>Wayground</b> (antes Quizizz). Entra con el botón, escribe tu nombre y responde. Al terminar verás tu puntaje y las respuestas correctas.</p>
+<div class="ficha">
+<div><h4>Propósito</h4>Comprobar si identificas los componentes principales del computador y la función de cada uno.</div>
+<div><h4>Instrucciones</h4><ul><li>10 preguntas.</li><li>Escribe tu nombre y curso al entrar.</li><li>Responde a tu ritmo y con calma.</li></ul></div>
+<div><h4>Tipos de pregunta</h4><ul><li>Selección única y múltiple</li><li>Verdadero o falso</li><li>Completar o respuesta corta</li><li>Relacionar componente y función</li></ul></div>
+</div>
+<div class="aviso" id="wg-aviso" hidden><b>Falta enlazar la actividad.</b> Reemplaza el valor de <code>WG_URL</code> al final de este archivo con el enlace de tu actividad en Wayground.</div>
+<a class="btn" id="wg-abrir" href="#" target="_blank" rel="noopener">Comenzar la actividad en Wayground</a>
 </section>
 
 <section id="conclusion">
@@ -253,6 +305,13 @@ document.addEventListener("pointermove",mv);document.addEventListener("pointerup
 sl.addEventListener("click",function(e){var s=e.target.closest(".slot");if(s&&sel){var p=sel;p.classList.remove("sel");sel=null;place(p,s)}});
 document.getElementById("greset").onclick=init;
 init()})();
+</script>
+<script>
+// Enlace de la actividad de Wayground (Compartir > copiar enlace)
+var WG_URL="https://wayground.com/join?gc=05112875";
+(function(){var ok=WG_URL.indexOf("http")===0,a=document.getElementById("wg-abrir");
+document.getElementById("wg-aviso").hidden=ok;
+if(ok){a.href=WG_URL}else{a.style.display="none"}})();
 </script>
 </body>
 </html>
